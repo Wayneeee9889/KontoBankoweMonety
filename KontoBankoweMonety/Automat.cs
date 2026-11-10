@@ -10,6 +10,7 @@ namespace KontoBankoweMonety
     {
 
         private int _iloscmonet;
+        private readonly int maksymalnaLiczbaM = 10;
 
         public int IloscMonet
         {
@@ -18,33 +19,41 @@ namespace KontoBankoweMonety
 
         private readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
-        public void Wplac(KontoBankowe konto, int Pin, string Monety)
+        public void WrzucMonete(KontoBankowe konto, int Pin, string Monety)
         {
-            
-           
+            string[] Moneta = Monety.Split(" ");
+            //string monetaUjednoliconyZapis = Monety.Replace(",", ".");
 
             if (Pin == konto.Pin){
-                string monetaUjednoliconyZapis = Monety.Replace(",", ".");
-                bool czyUdanyParse = decimal.TryParse(monetaUjednoliconyZapis, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartoscMonety);
 
-
-                if (!czyUdanyParse)
+                foreach (string moneta in Moneta)
                 {
-                    Console.WriteLine("Nieudany odczyt monety");
-                    return;
-                }
-                //sprawdż czy rzucona moneta jest z zakresu _przyjmowaneMonety
+                    
+                    bool czyUdanyParse = decimal.TryParse(moneta, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartoscMonety);
 
-                foreach (decimal nominal in _przyjmowaneMonety)
-                {
-                    if (wartoscMonety == nominal)
+                    if (!czyUdanyParse)
                     {
-                        konto.Saldo += nominal;
-                        _iloscmonet++;
-                        Console.WriteLine("wrzucono: " + nominal);
-                        break;
+                        Console.WriteLine("Nieudany odczyt monety");
+                        return;
                     }
-        
+                    //sprawdż czy rzucona moneta jest z zakresu _przyjmowaneMonety
+                    bool Nierozpoznana = true;
+                    foreach (decimal nominal in _przyjmowaneMonety)
+                    {
+                        if (wartoscMonety == nominal)
+                        {
+                            konto.Wplac(nominal);
+                            _iloscmonet++;
+                            Console.WriteLine($"Przyjęto monetę: {wartoscMonety}. Wrzucono: {wartoscMonety} zł");
+                            Nierozpoznana = false;
+                            break;
+                        }
+
+                    }
+                    if (Nierozpoznana)
+                    {
+                        Console.WriteLine($"Monetę {wartoscMonety} jest nierozpoznana lub nie jest w zakresie");
+                    }
                 }
             }
             else
@@ -52,17 +61,11 @@ namespace KontoBankoweMonety
                 Console.WriteLine("Niepoprawny pin");
             }
         }
-        public void PokazMonety()
-        {
-            Console.WriteLine(_iloscmonet);
-        }
+        //public void PokazMonety()
 
-
-
-
-
-
-
+        //{
+        //    Console.WriteLine(_iloscmonet);
+        //}
 
     }
 }

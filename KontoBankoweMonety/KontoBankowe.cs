@@ -24,7 +24,7 @@ namespace KontoBankoweMonety
             {
                 return _numerKonta;
             }
-            set {}
+            set { }
             
         }
 
@@ -37,8 +37,14 @@ namespace KontoBankoweMonety
             }
             set
             {
-                _saldo = value;
-
+                if (value >= 0)
+                {
+                    _saldo = value;
+                }
+                else
+                {
+                    Console.WriteLine("Błąd: Saldo nie może być ujemne");
+                }
             }
         }
 
@@ -107,10 +113,22 @@ namespace KontoBankoweMonety
 
 // numer musi być generowany wraz z utworzeniem konta
 
+        public void historiaTranzakcji()
+        {
+            //historia tranzakcji (liczymy ile monet wrzuciliśmy i w jakiej kwocie)
+
+        }
         public void StanKonta()
         {
- 
+
             Console.WriteLine($"Wlaściciel: {_wlasciciel}  |Saldo: {_saldo} |Nr konta: {_numerKonta}");
+            Console.WriteLine("<=======================>");
+            Console.WriteLine("");
         }
+        public void Wplac(decimal nominal)
+        {
+            Saldo += nominal;
+        }
+        
     }
 }
