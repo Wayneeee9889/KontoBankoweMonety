@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Net.NetworkInformation;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
@@ -10,50 +11,75 @@ namespace KontoBankoweMonety
     {
 
         private int _iloscmonet;
-        private readonly int maksymalnaLiczbaM = 10;
-
         public int IloscMonet
         {
             get { return _iloscmonet; }
         }
+        int przyjete = 0;
+        int zwrocone = 0;
+        int maksymalnaPojemnoscMonet = 10;
+
+
+        //private readonly Dictionary<decimal, int> _iloscmonet = new();
+  
 
         private readonly decimal[] _przyjmowaneMonety = new decimal[] { 5, 2, 1, 0.5m, 0.2m, 0.1m };
 
         public void WrzucMonete(KontoBankowe konto, int Pin, string Monety)
         {
-            string[] Moneta = Monety.Split(" ");
-            //string monetaUjednoliconyZapis = Monety.Replace(",", ".");
+            string ujednoliconyTekst = Monety.Replace(',', '.');
+            string[] Moneta = ujednoliconyTekst.Split(' ');
+            //zamieniamy przycinki na kropki
 
-            if (Pin == konto.Pin){
+            if (Pin == konto.Pin)
+            {
+                //sprawdzamy czy pin jest poprawnie podany
 
                 foreach (string moneta in Moneta)
                 {
-                    
-                    bool czyUdanyParse = decimal.TryParse(moneta, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartoscMonety);
 
+
+                    bool czyUdanyParse = decimal.TryParse(moneta, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal wartoscMonety);
+                    //konwertujemy string na decimal
                     if (!czyUdanyParse)
+                    //sprawdzamy czy udało się przekonwertować
                     {
                         Console.WriteLine("Nieudany odczyt monety");
+                        zwrocone++;
                         return;
                     }
                     //sprawdż czy rzucona moneta jest z zakresu _przyjmowaneMonety
+
                     bool Nierozpoznana = true;
+
                     foreach (decimal nominal in _przyjmowaneMonety)
                     {
-                        if (wartoscMonety == nominal)
+
+                        if (przyjete < maksymalnaPojemnoscMonet)
                         {
-                            konto.Wplac(nominal);
-                            _iloscmonet++;
-                            Console.WriteLine($"Przyjęto monetę: {wartoscMonety}. Wrzucono: {wartoscMonety} zł");
-                            Nierozpoznana = false;
+                            if (wartoscMonety == nominal)
+                            {
+                                konto.Wplac(nominal);
+                                _iloscmonet++;
+                                Console.WriteLine($"Przyjęto monetę: {wartoscMonety}. Wrzucono: {wartoscMonety} zł");
+                                przyjete++;
+                                Nierozpoznana = false;
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Maksymalna ilość monet została pzrekroczona!");
+                            zwrocone++;
                             break;
                         }
-
                     }
                     if (Nierozpoznana)
                     {
                         Console.WriteLine($"Monetę {wartoscMonety} jest nierozpoznana lub nie jest w zakresie");
+                        zwrocone++;
                     }
+
                 }
             }
             else
@@ -61,11 +87,18 @@ namespace KontoBankoweMonety
                 Console.WriteLine("Niepoprawny pin");
             }
         }
-        //public void PokazMonety()
 
-        //{
-        //    Console.WriteLine(_iloscmonet);
-        //}
+        public void Wyplac(KontoBankowe konto, int Pin, string Kwota)
+        {
+            if (Pin == konto.Pin)
+            {
 
+            }
+            else
+            {
+                Console.WriteLine("Niepoprawny pin");
+            }
+        }
     }
 }
+

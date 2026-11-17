@@ -12,10 +12,10 @@
             automat.WrzucMonete(KontoJana, 1234, "0,2 0.2 5 0.5 6");
             KontoJana.StanKonta();
 
-            automat.WrzucMonete(KontoJana, 1234,  "0.5 0.2 0.6 5");
+            automat.WrzucMonete(KontoJana, 1234,  "0.5 0,2 0.6 5");
             KontoJana.StanKonta();
 
-            automat.WrzucMonete(KontoJana, 1234, "0.5");
+            automat.WrzucMonete(KontoJana, 1234, "0,5");
             KontoJana.StanKonta();
 
             automat.WrzucMonete(KontoJana, 1234, "0.560");
@@ -27,11 +27,16 @@
 
             KontoB.StanKonta();
 
-// <----------- Niespełnione zadania ------------->
-// -Program nie przymuje liczb z przycinkiem
-// -Nie ma historii tranzakcji
-// -Nie liczy ilości monet
-// -Po liczbie z przycinkiem przestaje działać
+            // <----------- Niespełnione zadania ------------->
+            // -Nie ma historii tranzakcji
+            // -Nie liczy ilości monet
+
+            //<------------ Spełnione zadania ---------------->
+            // -przyjmuje garść monet
+            // -zamienia liczby z przycinki na liczby z kropką
+            // -funkcja Wplac
+            // -pin
+            // -numer konta generowany jest automatycznie przy teorzeniu konta bankowego
         }
     }
 }

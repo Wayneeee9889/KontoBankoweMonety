@@ -120,7 +120,8 @@ namespace KontoBankoweMonety
         }
         public void StanKonta()
         {
-
+             
+            Console.WriteLine("Stan wrzuconych monet w automacie: ");
             Console.WriteLine($"Wlaściciel: {_wlasciciel}  |Saldo: {_saldo} |Nr konta: {_numerKonta}");
             Console.WriteLine("<=======================>");
             Console.WriteLine("");
