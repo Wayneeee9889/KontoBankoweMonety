@@ -12,8 +12,8 @@ namespace KontoBankoweMonety
         private string _wlasciciel;
         private int _pin;
         private string _numerKonta;
-
-     
+       
+        private List<decimal> _historiaWplat = new List<decimal>();
         
 
 
@@ -129,6 +129,29 @@ namespace KontoBankoweMonety
         public void Wplac(decimal nominal)
         {
             Saldo += nominal;
+        }
+
+        public void Wyplac(decimal kwota)
+        {
+            if( kwota < 0 || kwota > Saldo) 
+            {
+                Console.WriteLine("Nie wystarczająco środków na koncie");
+                return;
+            }
+            Saldo -= kwota;
+        }
+        public void WypiszHistorieWplat(KontoBankowe konto)
+        {
+            if(_historiaWplat.Count == 0)
+            {
+                Console.WriteLine("Brak wplat");
+                return;
+            }
+            for (int i = 0; i < _historiaWplat.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. Wplata{_historiaWplat[i]:C}");
+            }
+
         }
         
     }
