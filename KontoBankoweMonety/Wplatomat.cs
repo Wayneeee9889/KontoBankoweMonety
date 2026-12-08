@@ -14,7 +14,6 @@ namespace KontoBankoweMonety
             get { return "Wplatomat"; }
         }
 
-
         //private int _iloscmonet;
         //public int IloscMonet
         //{
@@ -39,6 +38,7 @@ namespace KontoBankoweMonety
 
             if (Pin == konto.Pin)
             {
+
                 //sprawdzamy czy pin jest poprawnie podany
 
                 foreach (string moneta in Moneta)
@@ -85,6 +85,7 @@ namespace KontoBankoweMonety
                     }
 
                 }
+                Console.WriteLine($"przyjęto: {przyjete}, odrzucono {zwrocone}");
             }
             else
             {
@@ -93,18 +94,41 @@ namespace KontoBankoweMonety
         }
 
         public void Wyplac(KontoBankowe konto, int Pin, string Kwota)
-        {
+        { 
             if (Pin == konto.Pin)
             {
-
+                
+                    bool czyUdanyParse = decimal.TryParse(Kwota, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out decimal KwotaDoWyplaty);
+                    //konwertujemy string na decimal
+                    if (!czyUdanyParse)
+                    //sprawdzamy czy udało się przekonwertować
+                    {
+                        Console.WriteLine("Nieudany odczyt kwoty");
+                        return;
+                    }
+                    else
+                    {
+                        if(KwotaDoWyplaty > konto.Saldo)
+                        {
+                        Console.WriteLine("Nie wystarczająco środków na koncie");
+                        return;
+                        }
+                        else
+                        {
+                        Console.WriteLine($"Wyplacono: {KwotaDoWyplaty}");
+                        Console.WriteLine("");
+                        konto.Saldo -= KwotaDoWyplaty;
+                        }
+                    }
             }
             else
             {
                 Console.WriteLine("Niepoprawny pin");
             }
+            }
         }
     }
-}
+
     
 
 
